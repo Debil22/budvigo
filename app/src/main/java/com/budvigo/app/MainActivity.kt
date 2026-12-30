@@ -14,6 +14,7 @@ import androidx.navigation.compose.rememberNavController
 import com.budvigo.app.domain.repository.AccountRepository
 import com.budvigo.app.domain.repository.TransactionRepository
 import com.budvigo.app.ui.screens.AccountFormScreen
+import com.budvigo.app.ui.screens.AccountsScreen
 import com.budvigo.app.ui.screens.FinanceHomeScreen
 import com.budvigo.app.ui.screens.TransactionFormScreen
 import dagger.hilt.android.AndroidEntryPoint
@@ -47,7 +48,14 @@ class MainActivity : ComponentActivity() {
                         composable(route = "home") {
                             FinanceHomeScreen(
                                 navigateToAddTransaction = { navController.navigate("addTransaction") },
-                                navigateToAddAccount = { navController.navigate("addAccount") }
+                                navigateToAccounts = { navController.navigate("accounts") }
+                            )
+                        }
+
+                        composable(route = "accounts") {
+                            AccountsScreen(
+                                navigateToAddAccount = { navController.navigate("addAccount") },
+                                navigateBack = { navController.popBackStack() }
                             )
                         }
 

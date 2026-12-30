@@ -40,7 +40,7 @@ import com.budvigo.app.ui.ViewModels.FinanceViewModel
 @Composable
 fun FinanceHomeScreen(
     navigateToAddTransaction: () -> Unit = {},
-    navigateToAddAccount: () -> Unit = {},
+    navigateToAccounts: () -> Unit = {},
     viewModel: FinanceViewModel = hiltViewModel()
 ) {
     val transactions by viewModel.transactions.collectAsState()
@@ -57,8 +57,8 @@ fun FinanceHomeScreen(
             TopAppBar(
                 title = { Text("Budvigo") },
                 actions = {
-                    TextButton(onClick = navigateToAddAccount) {
-                        Text("+ Счёт")
+                    TextButton(onClick = navigateToAccounts) {
+                        Text("Счета")
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
