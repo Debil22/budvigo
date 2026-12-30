@@ -9,6 +9,7 @@
 - общий баланс, суммарные доходы и расходы;
 - список последних операций;
 - добавление доходов и расходов с категорией и привязкой к типу счёта;
+- экран счетов: список, суммарный баланс и удаление счёта;
 - добавление счетов: сбережения, криптовалюта, акции, наличные;
 - локальное хранение без сети и аккаунта.
 
@@ -75,11 +76,19 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 adb shell am start -n com.budvigo.app/.MainActivity
 ```
 
+## Тесты
+
+```bash
+./gradlew testDebugUnitTest
+```
+
+JUnit-тесты покрывают `FinanceViewModel` (баланс, доходы, расходы, добавление, удаление и обновление операций) и `AccountViewModel` (загрузка счетов, суммарный баланс, добавление, изменение и удаление счёта).
+
 ## Скриншоты
 
-| Пустой экран | Новая операция | Новый счёт |
+| Счета | Новая операция | Новый счёт |
 | --- | --- | --- |
-| [empty-state.png](docs/screenshots/empty-state.png) | [add-transaction.png](docs/screenshots/add-transaction.png) | [add-account.png](docs/screenshots/add-account.png) |
+| [accounts.png](docs/screenshots/accounts.png) | [add-transaction.png](docs/screenshots/add-transaction.png) | [add-account.png](docs/screenshots/add-account.png) |
 
 Скриншоты сделаны на реальном устройстве Samsung SM-A510F (LineageOS 17.1, Android 10).
 
@@ -99,6 +108,7 @@ adb shell am start -n com.budvigo.app/.MainActivity
 │       │   ├── domain/        # модели и контракты репозиториев
 │       │   └── ui/            # Compose-экраны и ViewModel
 │       └── res/
+├── app/src/test/              # JUnit-тесты ViewModel
 ├── docs/screenshots/
 ├── gradle/wrapper/
 ├── build.gradle.kts
@@ -108,9 +118,8 @@ adb shell am start -n com.budvigo.app/.MainActivity
 
 ## Ограничения текущей версии
 
-- это минимальный MVP: отдельного экрана со списком счетов пока нет, счета сохраняются в Room;
-- редактирование и удаление операций из UI не реализовано;
-- автоматические тесты пока не добавлены — проверка выполнялась вручную на устройстве.
+- это компактный MVP: редактирование и удаление операций из UI пока не реализовано;
+- счета можно добавлять, просматривать и удалять, но редактирование счёта из UI пока не реализовано.
 
 ## Лицензия
 
