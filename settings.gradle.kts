@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "FinanceTracker"
+rootProject.name = "Budvigo"
 include(":app")

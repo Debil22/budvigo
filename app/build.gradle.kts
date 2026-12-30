@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "com.financetracker"
+    namespace = "com.budvigo.app"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.financetracker"
+        applicationId = "com.budvigo.app"
         minSdk = 24
         targetSdk = 34
         versionCode = 1
