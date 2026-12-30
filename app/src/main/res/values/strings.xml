@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FinanceTracker</string>
+    <string name="balance">Баланс</string>
+    <string name="income">Доход</string>
+    <string name="expenses">Расходы</string>
+    <string name="add_transaction">Добавить операцию</string>
+    <string name="savings_goal">Цель по сбережениям</string>
+    <string name="recommendations">Рекомендации</string>
+</resources>
