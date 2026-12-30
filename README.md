@@ -1,237 +1,117 @@
-# 🏦 FinanceTracker - Трекер личных финансов
+# Budvigo
 
-<div align="center">
-  <h3>Android приложение для управления бюджетом на Kotlin + Jetpack Compose</h3>
-  <p>
-    <strong>Clean Architecture | MVVM | Room | Hilt | Coroutines</strong>
-  </p>
-  <p>
-    <a href="https://developer.android.com/studio">Android Studio</a> • 
-    <a href="https://kotlinlang.org/">Kotlin</a> • 
-    <a href="https://firebase.google.com/docs/android/setup">Jetpack Compose</a>
-  </p>
-</div>
+**Budvigo** — Android-приложение для учёта личных финансов: баланс, доходы и расходы, последние операции и счета. Данные хранятся локально в Room.
 
----
+![Главный экран Budvigo](docs/screenshots/home.png)
 
-## ✨ Особенности
+## Возможности
 
-- 📊 **Визуализация бюджета** с графиками
-- 💰 **Трекер доходов и расходов**
-- 🎯 **Планирование целей**
-- 📱 **Clean Architecture** с разделением слоёв
-- 🎨 **Jetpack Compose** для современного UI
-- 🔒 **Локальное хранение** через Room
+- общий баланс, суммарные доходы и расходы;
+- список последних операций;
+- добавление доходов и расходов с категорией и привязкой к типу счёта;
+- добавление счетов: сбережения, криптовалюта, акции, наличные;
+- локальное хранение без сети и аккаунта.
 
----
+## Стек
 
-## 🏗 Архитектура
+| Компонент | Технология |
+| --- | --- |
+| Язык | Kotlin 1.9.20 |
+| UI | Jetpack Compose (BOM 2024.02.00), Material 3 |
+| Навигация | Navigation Compose 2.7.6 |
+| Архитектура | MVVM, Clean Architecture-подобное разделение слоёв |
+| DI | Hilt 2.49 (KSP) |
+| Хранилище | Room 2.6.1 (KSP) |
+| Асинхронность | Kotlin Coroutines 1.7.3 |
+| Сборка | Gradle 8.7, Android Gradle Plugin 8.1.2 |
+| Android SDK | minSdk 24, compileSdk/targetSdk 34 |
 
-Проект использует **Clean Architecture** с тремя слоями:
+## Требования
 
-```
-┌─────────────────────────────┐
-│   PRESENTATION LAYER         │  (UI, ViewModels)
-│   • Jetpack Compose screens  │
-│   • State management         │
-└─────────────────────────────┘
-              ↓
-┌─────────────────────────────┐
-│      DOMAIN LAYER            │  (Business Logic)
-│   • Use Cases                │
-│   • Entities                 │
-└─────────────────────────────┘
-              ↓
-┌─────────────────────────────┐
-│       DATA LAYER             │  (Data Access)
-│   • Room Database           │
-│   • Repository impl         │
-│   • DAO                     │
-└─────────────────────────────┘
-```
+- JDK 17;
+- Android SDK: `platforms;android-34`, `build-tools;34.0.0`, `platform-tools`;
+- для установки на устройство — ADB и включённая USB-отладка.
 
----
+## Сборка
 
-## 🛠️ Технологии
-
-| Компонент | Технология | Версия/Примечание |
-|-----------|------------|-------------------|
-| **Язык** | Kotlin | Современный синтаксис |
-| **UI Framework** | Jetpack Compose | Declarative UI |
-| **Архитектура** | MVVM + Clean Architecture | Разделение ответственности |
-| **ORM** | Room | Локальная база данных |
-| **DI** | Hilt | Инжектор от Google |
-| **Асинхронность** | Kotlin Coroutines | Асинхронная работа |
-| **Минимальная API** | 24 (Android 7.0) | Широкая совместимость |
-
----
-
-## 📦 Зависимости (Gradle)
-
-```kotlin
-// app/build.gradle.kts
-dependencies {
-    implementation("androidx.core:core-ktx":"1.12.0")
-    implementation("androidx.lifecycle:lifecycle-viewmodel-compose":"2.6.2")
-    implementation("androidx.activity:activity-compose":"1.8.1")
-    
-    // Room
-    val roomVersion = "2.6.0"
-    implementation("androidx.room:room-runtime:$roomVersion")
-    kapt("androidx.room:room-compiler:$roomVersion")
-    
-    // Hilt
-    val hiltVersion = "2.48"
-    implementation("com.google.dagger:hilt-android:$hiltVersion")
-    kapt("com.google.dagger:hilt-compiler:$hiltVersion")
-    
-    // Coroutines
-    val coroutinesVersion = "1.7.3"
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:$coroutinesVersion")
-    
-    // Compose
-    val composeBom = "2023.08.00"
-    implementation(platform("androidx.compose:compose-bom:$composeBom"))
-}
-```
-
----
-
-## 🚀 Настройка окружения
-
-### Требование: JDK 17
+Укажите JDK 17 и путь к Android SDK. Файл `local.properties` не коммитится.
 
 ```bash
-# JDK 17 установлен в нейтральном пути:
-C:\Java\jdk-17.0.21.103-hotspot
+export JAVA_HOME=/path/to/jdk-17
+export ANDROID_HOME=/path/to/android-sdk
+export PATH="$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$PATH"
+printf 'sdk.dir=%s\n' "$ANDROID_HOME" > local.properties
 
-# Проверка Java версии:
-check_java.cmd
+./gradlew assembleDebug
+./gradlew assembleRelease
 ```
 
-### Градуальная версия
+Готовые APK:
 
-```kotlin
-// settings.gradle.kts
-pluginManagement {
-    repositories {
-        google()
-        mavenCentral()
-        gradlePluginPortal()
-    }
-}
+- `app/build/outputs/apk/debug/app-debug.apk`
+- `app/build/outputs/apk/release/app-release.apk`
 
-dependencyResolutionManagement {
-    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
-    repositories {
-        google()
-        mavenCentral()
-    }
-}
+### Подпись release-сборки
 
-rootProject.name = "FinanceTracker"
+Release подписывается, если в корне проекта есть **неотслеживаемый git** файл `keystore.properties`:
+
+```properties
+storeFile=/absolute/path/to/budvigo-release.jks
+storePassword=change-me
+keyAlias=budvigo
+keyPassword=change-me
 ```
 
----
+`storeFile` может быть абсолютным путём или путём относительно `app`. Без `keystore.properties` команда `assembleRelease` создаёт неподписанный APK. Keystore и пароли в репозиторий не добавляются.
 
-## 📂 Структура проекта
+Debug- и release-сборки имеют одинаковый `applicationId` (`com.budvigo.app`) и разные ключи подписи, поэтому перед переключением между ними приложение нужно удалить с устройства.
 
+### Установка на устройство
+
+```bash
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+# или
+adb install -r app/build/outputs/apk/release/app-release.apk
+adb shell am start -n com.budvigo.app/.MainActivity
 ```
-app/
-├── src/main/java/com/financetracker/
-│   ├── data/
-│   │   ├── repository/       # Реализации репозиториев
-│   │   ├── dao/              # Data Access Objects
-│   │   └── model/            # Entity модели Room
-│   ├── domain/
-│   │   └── usecase/          # Business Use Cases
-│   └── presentation/
-│       ├── ui/
-│       │   ├── theme/        # Material Theme
-│       │   └── screens/      # Compose screens
-│       └── viewModel/        # ViewModels
-├── build.gradle.kts
-└── proguard.txt
 
-gradle/
-└── wrapper/
-    ├── gradle-wrapper.jar
-    ├── gradle-wrapper.properties
-    └── gradlew.bat
+## Скриншоты
 
-.build/                    # Gradle build directory (скрытый)
-└── caches/
+| Пустой экран | Новая операция | Новый счёт |
+| --- | --- | --- |
+| [empty-state.png](docs/screenshots/empty-state.png) | [add-transaction.png](docs/screenshots/add-transaction.png) | [add-account.png](docs/screenshots/add-account.png) |
 
-project-level/
+Скриншоты сделаны на реальном устройстве Samsung SM-A510F (LineageOS 17.1, Android 10).
+
+## Структура проекта
+
+```text
+.
+├── app/
+│   ├── build.gradle.kts
+│   └── src/main/
+│       ├── AndroidManifest.xml
+│       ├── java/com/budvigo/app/
+│       │   ├── MainActivity.kt
+│       │   ├── MainApplication.kt
+│       │   ├── data/          # Room: entity, DAO, repository, mapper
+│       │   ├── di/            # Hilt-модуль
+│       │   ├── domain/        # модели и контракты репозиториев
+│       │   └── ui/            # Compose-экраны и ViewModel
+│       └── res/
+├── docs/screenshots/
+├── gradle/wrapper/
 ├── build.gradle.kts
 ├── settings.gradle.kts
-├── gradle.properties      # JDK и Gradle настройки
-└── local.properties       # Путь к Android SDK
+└── gradlew
 ```
 
----
+## Ограничения текущей версии
 
-## 📋 Требования для разработки
+- это минимальный MVP: отдельного экрана со списком счетов пока нет, счета сохраняются в Room;
+- редактирование и удаление операций из UI не реализовано;
+- автоматические тесты пока не добавлены — проверка выполнялась вручную на устройстве.
 
-- **Android Studio** (последняя версия Arctic Fox или новее)
-- **JDK 17** (установлен: `C:\Java\jdk-17.0.21.103-hotspot`)
-- **Android SDK** (встроен в Android Studio)
-- **Git** (для контроля версий)
+## Лицензия
 
----
-
-## 🐛 Решение проблем
-
-### Ошибка Gradle Sync
-
-Если видите ошибку:
-```
-Gradle's dependency cache may be corrupt
-```
-
-#### Решение:
-1. В Android Studio: `Tools → Gradle → Restart Gradle Daemon`
-2. Или через консоль проекта:
-   ```cmd
-   .\gradlew.bat --stop
-   .\gradlew.bat clean --refresh-dependencies
-   ```
-3. `File → Invalidate Caches / Restart → Invalidate and Restart`
-
-### Ошибка с правами администратора
-
-Из-за кириллицы в имени пользователя (`Банановый Хлеб`) некоторые команды требуют прав администратора. Это нормально - Android Studio работает через обходной путь.
-
----
-
-## 📖 Дополнительная документация
-
-| Файл | Описание |
-|------|----------|
-| `PROJECT_STATUS.md` | Подробный статус проекта |
-| `GRADLE_SYNC_FIX.md` | Решение проблем Gradle Sync |
-| `ENVIRONMENT_SETUP_COMPLETE.md` | Итоги настройки окружения |
-| `check_java.cmd` | Скрипт проверки Java установки |
-
----
-
-## 🎯 Планы разработки
-
-- [ ] Реализовать экраны бюджета
-- [ ] Создать модель данных для транзакций
-- [ ] Настроить Room базу данных
-- [ ] Добавить графики (MPAndroidChart)
-- [ ] Настроить Hilt DI
-- [ ] Добавить тесты
-
----
-
-## 📄 Лицензия
-
-Этот проект предназначен для образовательных целей.
-
----
-
-<div align="center">
-  <strong>Удачи в разработке! 🚀</strong>
-</div>
+[MIT](LICENSE)
